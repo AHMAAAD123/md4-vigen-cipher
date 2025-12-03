@@ -1,0 +1,30 @@
+message = "lapin"
+key=3
+def cesar_cipher(message,key):
+    crypted_message=''
+
+    for char in message:
+        char_position = ord(char)
+        crypted_char=chr(ord(char)+(key)%1_114_112)
+        crypted_message+=crypted_char
+    return crypted_message
+'''
+
+
+
+'''
+
+def cesar_encrypt(crypted_message,key):
+    return cesar_cipher(crypted_message,key)
+
+def brute_force_cipher(crypted_message):
+    for potential_key in range(1, 1_114_112):
+        potential_message=cesar_encrypt(crypted_message,key=potential_key)
+        print(potential_message)
+        print(potential_key)
+        print('----------------')
+
+crypted_message=cesar_cipher('ʖʋʚʓʘ',554)
+
+
+print(crypted_message)
